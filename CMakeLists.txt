@@ -119,6 +119,15 @@ endif()
 if(DEFINED ENV{LIB_FUZZING_ENGINE})
   add_executable(fuzz_tobj_c fuzzer/fuzz_tobj_c.c)
   target_link_libraries(fuzz_tobj_c tinyobjloader_c $ENV{LIB_FUZZING_ENGINE})
+
+  # OSS-Fuzz integration of the in-tree tessellation harness: component/
+  # option-matrix entry over tobj_tess raw rings (flags x quality x DP,
+  # float and double), with its contract property checks.
+  add_executable(fuzz_tobj_tess fuzzer/fuzz_tobj_tess.c)
+  target_link_libraries(fuzz_tobj_tess tinyobjloader_c $ENV{LIB_FUZZING_ENGINE})
+  if(UNIX)
+    target_link_libraries(fuzz_tobj_tess m)
+  endif()
 endif()
 
 #Write CMake package config files
