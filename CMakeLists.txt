@@ -119,6 +119,30 @@ endif()
 if(DEFINED ENV{LIB_FUZZING_ENGINE})
   add_executable(fuzz_tobj_c fuzzer/fuzz_tobj_c.c)
   target_link_libraries(fuzz_tobj_c tinyobjloader_c $ENV{LIB_FUZZING_ENGINE})
+
+  add_executable(fuzz_tobj_tess fuzzer/fuzz_tobj_tess.c)
+  target_link_libraries(fuzz_tobj_tess tinyobjloader_c $ENV{LIB_FUZZING_ENGINE})
+  if(UNIX)
+    target_link_libraries(fuzz_tobj_tess m)
+  endif()
+
+  add_executable(fuzz_tobj_mtlx fuzzer/fuzz_tobj_mtlx.c src/tobj_mtlx.c)
+  target_include_directories(fuzz_tobj_mtlx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+  target_link_libraries(fuzz_tobj_mtlx $ENV{LIB_FUZZING_ENGINE})
+
+  add_executable(fuzz_tobj_subd fuzzer/fuzz_tobj_subd.c src/tobj_subd.c)
+  target_include_directories(fuzz_tobj_subd PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+  target_link_libraries(fuzz_tobj_subd tinyobjloader_c $ENV{LIB_FUZZING_ENGINE})
+  if(UNIX)
+    target_link_libraries(fuzz_tobj_subd m)
+  endif()
+
+  add_executable(fuzz_tobj_phys fuzzer/fuzz_tobj_phys.c src/tobj_phys.c)
+  target_include_directories(fuzz_tobj_phys PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+  target_link_libraries(fuzz_tobj_phys tinyobjloader_c $ENV{LIB_FUZZING_ENGINE})
+  if(UNIX)
+    target_link_libraries(fuzz_tobj_phys m)
+  endif()
 endif()
 
 #Write CMake package config files
