@@ -119,6 +119,12 @@ endif()
 if(DEFINED ENV{LIB_FUZZING_ENGINE})
   add_executable(fuzz_tobj_c fuzzer/fuzz_tobj_c.c)
   target_link_libraries(fuzz_tobj_c tinyobjloader_c $ENV{LIB_FUZZING_ENGINE})
+
+  # OSS-Fuzz integration of the in-tree MaterialX-in-MTL harness: whole-file
+  # parse, per-material line API, XML/dump writers and .mtl round-trip.
+  add_executable(fuzz_tobj_mtlx fuzzer/fuzz_tobj_mtlx.c src/tobj_mtlx.c)
+  target_include_directories(fuzz_tobj_mtlx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+  target_link_libraries(fuzz_tobj_mtlx $ENV{LIB_FUZZING_ENGINE})
 endif()
 
 #Write CMake package config files
