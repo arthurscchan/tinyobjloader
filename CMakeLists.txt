@@ -119,6 +119,16 @@ endif()
 if(DEFINED ENV{LIB_FUZZING_ENGINE})
   add_executable(fuzz_tobj_c fuzzer/fuzz_tobj_c.c)
   target_link_libraries(fuzz_tobj_c tinyobjloader_c $ENV{LIB_FUZZING_ENGINE})
+
+  # OSS-Fuzz integration of the refinement sidecar (new harness): loads the
+  # OBJ payload with triangulate = false and drives tobj_refine_scene_d with
+  # a fuzz-selected option matrix; asserts only the API contract.
+  add_executable(fuzz_tobj_refine fuzzer/fuzz_tobj_refine.c)
+  target_include_directories(fuzz_tobj_refine PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+  target_link_libraries(fuzz_tobj_refine tinyobjloader_refine $ENV{LIB_FUZZING_ENGINE})
+  if(UNIX)
+    target_link_libraries(fuzz_tobj_refine m)
+  endif()
 endif()
 
 #Write CMake package config files

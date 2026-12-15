@@ -1,0 +1,18 @@
+# libFuzzer dictionary for fuzz_tobj_refine: OBJ core tokens. The refinement
+# sidecar consumes polygon faces of a loaded scene, so the dict carries the
+# loader's real keywords (traceable to tobj_core.inc / the OBJ grammar).
+"v "
+"vt "
+"vn "
+"f "
+"g "
+"o "
+"s "
+"l "
+"usemtl "
+"mtllib "
+"p "
+"bevel"
+"curv"
+"deg"
+"end"
